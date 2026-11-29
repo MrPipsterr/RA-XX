@@ -41,10 +41,10 @@ st.set_page_config(
 # UPDATE BAGIAN INI SAAT KEGIATAN BERUBAH
 # =========================================================
 
-LIVE_STATUS = "SEDANG BERLANGSUNG"
+LIVE_STATUS = "SELESAI"
 
-CURRENT_ACTIVITY = "SIDANG PLENO VI"
-CURRENT_TOPIC = "Pemilihan KSB PPGT Jemaat Labuang Baji Periode 2026-2028, Pembentukan Tim Formatur"
+CURRENT_ACTIVITY = "SIDANG DIPENDING HINGGA RAPAT ANGGOTA XXI"
+CURRENT_TOPIC = "Sampai Ketemu di RA XXI"
 
 NEXT_ACTIVITY = "Closing Ceremony & Doa Penutup"
 NEXT_TOPIC = "Penutupan Rapat Anggota XX PPGT JLB"
@@ -511,6 +511,103 @@ div[data-testid="stDownloadButton"] {
     border-radius: 8px;
 }
 
+/* =========================================
+   UCAPAN SELAMAT PENGURUS TERPILIH
+========================================= */
+
+.winner-section {
+    background: linear-gradient(135deg, #173d2d, #285b40);
+    border-radius: 22px;
+    padding: 35px;
+    margin-top: -10px;
+    margin-bottom: 35px;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.winner-label {
+    color: #d6c18a;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.winner-title {
+    font-size: clamp(23px, 4vw, 36px);
+    font-weight: 800;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.winner-description {
+    color: #dce9df;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto 25px;
+}
+
+.winner-photo {
+    width: 100%;
+    max-width: 750px;
+    height: auto;
+    max-height: 430px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid rgba(255,255,255,0.2);
+    margin-bottom: 25px;
+}
+
+.winner-divider {
+    width: 65px;
+    height: 3px;
+    background: #d6c18a;
+    margin: 22px auto;
+    border-radius: 10px;
+}
+
+.winner-message {
+    color: #f0f5f1;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 750px;
+    margin: auto;
+}
+
+.winner-closing {
+    color: #d6c18a;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-top: 22px;
+}
+
+@media (max-width: 650px) {
+    .winner-section {
+        padding: 25px 16px;
+        border-radius: 16px;
+    }
+
+    .winner-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .winner-description {
+        font-size: 12px;
+    }
+
+    .winner-photo {
+        border-radius: 10px;
+    }
+
+    .winner-message {
+        font-size: 13px;
+    }
+}
+
 /* MOBILE */
 
 @media (max-width: 650px) {
@@ -725,9 +822,7 @@ st.html(f"""
 
         <div class="hero-text">
 
-            <div class="hero-eyebrow">
-                PPGT JEMAAT LABUANG BAJI
-            </div>
+            
 
             <h1>RAPAT ANGGOTA XX</h1>
 
@@ -741,235 +836,60 @@ st.html(f"""
 </div>
 """)
 
-# =========================================================
-# SCHEDULE TITLE
-# =========================================================
-
-st.html("""
-<div class="section-title">
-    Rundown Kegiatan
-</div>
-
-<div class="section-subtitle">
-    Sabtu, 28 November 2026
-</div>
-""")
 
 # =========================================================
-# GENERATE SCHEDULE TABLE
+# UCAPAN SELAMAT PENGURUS TERPILIH
 # =========================================================
 
-table_html = """
-<div class="schedule-container">
+WINNER_PHOTO_PATH = BASE_DIR / "pengurus_terpilih.jpeg"
 
-<table class="schedule-table">
+if WINNER_PHOTO_PATH.exists():
 
-<thead>
-<tr>
-<th>WAKTU<br>(WITA)</th>
-<th>KEGIATAN</th>
-<th>PELAKSANA</th>
-</tr>
-</thead>
+    winner_photo = base64.b64encode(
+        WINNER_PHOTO_PATH.read_bytes()
+    ).decode("utf-8")
 
-<tbody>
+    st.html(f"""
+    <div class="winner-section">
 
-<tr>
-<td colspan="3" class="date-row">
-Sabtu, 28 November 2026
-</td>
-</tr>
-"""
+        <div class="winner-label">
+            HASIL RAPAT ANGGOTA XX
+        </div>
 
-for item in schedule:
+        <div class="winner-title">
+            Selamat dan Sukses!
+        </div>
 
-    details = item["details"]
+        <div class="winner-description">
+            Kepada Ketua, Sekretaris, dan Bendahara
+            PPGT Jemaat Labuang Baji Periode 2026–2028
+            yang telah terpilih.
+        </div>
 
-    break_class = (
-        "break-row"
-        if item["activity"] == "Istirahat"
-        else ""
+        <img
+            src="data:image/jpeg;base64,{winner_photo}"
+            class="winner-photo"
+            alt="Pengurus PPGT Terpilih"
+        >
+
+        <div class="winner-divider"></div>
+
+        <div class="winner-message">
+
+        </div>
+
+        <div class="winner-closing">
+            MELAYANI DENGAN HATI, BERTUMBUH DALAM KEBERSAMAAN
+        </div>
+
+    </div>
+    """)
+
+else:
+    st.info(
+        "Foto pengurus terpilih belum tersedia. "
+        "Masukkan foto dengan nama pengurus_terpilih.jpg."
     )
-
-    # KHUSUS SIDANG PLENO IV
-
-# =========================================
-# KHUSUS SIDANG PLENO IV, V, DAN VI
-# =========================================
-
-    if item["activity"] in [
-        "SIDANG PLENO IV",
-        "SIDANG PLENO V",
-        "LANJUTAN SIDANG PLENO V",
-        "SIDANG PLENO VI"
-    ]:
-
-        # Jumlah baris menyesuaikan jumlah detail
-        rowspan = len(details) + 1
-
-        table_html += f"""
-        <tr class="{break_class}">
-
-            <td class="time" rowspan="{rowspan}">
-                {html.escape(item['time'])}
-            </td>
-
-            <td class="activity">
-                <span class="main-activity">
-                    {html.escape(item['activity'])}
-                </span>
-            </td>
-
-            <td class="person" rowspan="{rowspan}">
-                {html.escape(item['person'])}
-            </td>
-
-        </tr>
-        """
-
-        # Tampilkan seluruh detail kegiatan
-        for number, detail, person, level in details:
-
-            if number == "•":
-                content = (
-                    f"•&nbsp;&nbsp;{html.escape(detail)}"
-                )
-                padding = "padding-left:45px;"
-
-            elif number:
-                content = (
-                    f"{html.escape(number)}&nbsp;&nbsp;"
-                    f"{html.escape(detail)}"
-                )
-                padding = "padding-left:12px;"
-
-            else:
-                content = html.escape(detail)
-                padding = "padding-left:12px;"
-
-            table_html += f"""
-            <tr>
-                <td class="activity" style="{padding}">
-                    {content}
-                </td>
-            </tr>
-            """
-
-        continue
-
-
-    # =========================================
-    # KEGIATAN LAINNYA
-    # =========================================
-
-    rowspan = len(details) + 1
-
-    shared_person = (
-        not details
-        or all(not detail[2] for detail in details)
-    )
-
-    table_html += f"""
-    <tr class="{break_class}">
-
-        <td class="time" rowspan="{rowspan}">
-            {html.escape(item['time'])}
-        </td>
-
-        <td class="activity">
-            <span class="main-activity">
-                {html.escape(item['activity'])}
-            </span>
-        </td>
-    """
-
-    if shared_person:
-
-        table_html += f"""
-        <td class="person" rowspan="{rowspan}">
-            {html.escape(item['person'])}
-        </td>
-        """
-
-    else:
-
-        table_html += """
-        <td class="person"></td>
-        """
-
-    table_html += "</tr>"
-
-    for number, detail, person, level in details:
-
-        if number == "•":
-
-            content = (
-                f"•&nbsp;&nbsp;{html.escape(detail)}"
-            )
-
-            padding = "padding-left:45px;"
-
-        elif number:
-
-            content = (
-                f"{html.escape(number)}&nbsp;&nbsp;"
-                f"{html.escape(detail)}"
-            )
-
-            padding = "padding-left:12px;"
-
-        else:
-
-            content = html.escape(detail)
-
-            padding = "padding-left:12px;"
-
-        table_html += f"""
-        <tr>
-            <td class="activity" style="{padding}">
-                {content}
-            </td>
-        """
-
-        if not shared_person:
-
-            table_html += f"""
-            <td class="person">
-                {html.escape(person)}
-            </td>
-            """
-
-        table_html += "</tr>"
-
-table_html += """
-</tbody>
-</table>
-</div>
-"""
-
-# PENTING:
-# Gunakan st.html, BUKAN st.markdown.
-# Ini mencegah HTML dibaca sebagai Markdown/code block.
-
-st.html(table_html)
-
-# =========================================================
-# LIVE AGENDA HEADER
-# =========================================================
-
-st.html("""
-<div class="live-wrapper">
-
-<div class="live-header">
-Live Agenda
-</div>
-
-<div class="live-description">
-Informasi kegiatan Rapat Anggota XX secara langsung.
-</div>
-
-</div>
-""")
 
 # =========================================================
 # INDONESIAN DATE
@@ -1212,13 +1132,20 @@ div[data-testid="stAlert"] {
 # LIVE COUNT PUBLICATION
 # =========================================================
 
-LIVE_COUNT_PUBLISHED = True # KASIH KE TRUE KALAU SUDAH MULAI PEMILIHAN
+LIVE_COUNT_PUBLISHED = True
 
-@st.fragment(run_every="4s")
+# @st.fragment(run_every="4s")
 def show_live_count():
 
     positions = db.get_elections()
 
+    # Cek apakah seluruh pemilihan sudah selesai
+    all_finished = all(
+        election["status"] == "Selesai"
+        for election in positions
+    )
+
+    # Tampilkan hasil
     for election in positions:
 
         position = election["position"]
@@ -1232,17 +1159,12 @@ def show_live_count():
         st.markdown(f"### Pemilihan {title}")
 
         if status == "Persiapan":
-
-            st.info(
-                "Menunggu dimulainya penghitungan suara."
-            )
+            st.info("Menunggu dimulainya penghitungan suara.")
 
         elif status == "Berlangsung":
-
             st.success("Penghitungan sedang berlangsung.")
 
         else:
-
             st.success("Penghitungan selesai.")
 
         col1, col2, col3 = st.columns(3)
@@ -1268,11 +1190,6 @@ def show_live_count():
                     if valid else 0
                 )
 
-                # st.markdown(
-                #     f"**{candidate['name']}**"
-                #     f" — {votes} suara "
-                #     f"({percentage:.1f}%)"
-                # )
                 st.html(f"""
                     <div style="
                         color: #173d2d !important;
@@ -1286,46 +1203,38 @@ def show_live_count():
                             — {votes} suara ({percentage:.1f}%)
                         </span>
                     </div>
-                    """)
+                """)
 
-                st.progress(
-                    min(percentage / 100, 1.0)
-                )
+                st.progress(min(percentage / 100, 1.0))
 
         elif candidates:
 
-            st.caption(
-                "Belum ada suara yang masuk."
+            st.caption("Belum ada suara yang masuk.")
+
+        if status == "Selesai" and candidates and valid > 0:
+
+            highest = max(
+                candidate["votes"]
+                for candidate in candidates
             )
 
-        if status == "Selesai" and candidates:
+            winners = [
+                candidate["name"]
+                for candidate in candidates
+                if candidate["votes"] == highest
+            ]
 
-            if valid > 0:
-
-                highest = max(
-                    candidate["votes"]
-                    for candidate in candidates
-                )
-
-                winners = [
-                    candidate["name"]
-                    for candidate in candidates
-                    if candidate["votes"] == highest
-                ]
-
-                if len(winners) == 1:
-
-                    st.success(
-                        f"Pemenang Terpilih: {winners[0]}"
-                    )
-
-                else:
-
-                    st.warning(
-                        "Hasil seri: " + ", ".join(winners)
-                    )
+            if len(winners) == 1:
+                st.success(f"Pemenang Terpilih: {winners[0]}")
+            else:
+                st.warning("Hasil seri: " + ", ".join(winners))
 
         st.divider()
+
+    # Jika seluruh pemilihan selesai,
+    # hentikan fragment dari melakukan refresh berkala.
+    if all_finished:
+        st.stop()
 
 
 if LIVE_COUNT_PUBLISHED:
@@ -1352,6 +1261,7 @@ else:
         """,
         unsafe_allow_html=True
     )
+
 
 
 # =========================================================
