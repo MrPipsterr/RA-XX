@@ -367,10 +367,10 @@ div[data-testid="stDownloadButton"] {
 
 /* HIJAU ORANGE */
 .current-card {
-    background: #e5f5e9; /* kalau dimulai */
-    # background: #FFEED9; /* kalau dipending */
-    border: 1px solid #b7dfc2; /* kalau dimulai */
-    # border: 1px solid #FF8C00; /* kalau dipending */
+    # background: #e5f5e9; /* kalau dimulai */
+    background: #FFEED9; /* kalau dipending */
+    # border: 1px solid #b7dfc2; /* kalau dimulai */
+    border: 1px solid #FF8C00; /* kalau dipending */
     padding: 25px;
     border-radius: 12px;
     min-height: 190px;
@@ -396,8 +396,8 @@ div[data-testid="stDownloadButton"] {
 
 /* HIJAU ORANGE */
 .current-card .card-label {
-    color: #25834a;/* kalau dimulai */
-    # color: #FF0D00; /* kalau dipending */
+    # color: #25834a;/* kalau dimulai */
+    color: #FF0D00; /* kalau dipending */
 }
 
 .next-card .card-label {
@@ -441,7 +441,7 @@ div[data-testid="stDownloadButton"] {
 }
 
 .status-dot.finished {
-    background: #829087;
+    background: #ffd700;
 }
 
 .status-dot.pending {
@@ -945,9 +945,9 @@ elif status == "SELESAI":
     <span class="status-dot finished"></span>
     """
 
-    current_title = "Rapat Anggota XX Selesai"
+    current_title = "Rapat Anggota XX DIPENDING"
 
-    current_topic = "Seluruh rangkaian kegiatan telah selesai dilaksanakan."
+    current_topic = "Seluruh rangkaian kegiatan dipending hingga Rapat Anggota XXI."
 
 elif status == "SIDANG DIPENDING":
 
